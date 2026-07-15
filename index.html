@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify — Music & Podcasts for Everyone</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="main-layout">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="nav">
+        <div class="nav-option active" onclick="switchPage('home')">
+          <i class="fas fa-home"></i><span>Home</span>
+        </div>
+        <div class="nav-option" onclick="switchPage('browse')">
+          <i class="fas fa-compass"></i><span>Browse</span>
+        </div>
+        <div class="nav-option" onclick="switchPage('podcasts')">
+          <i class="fas fa-microphone"></i><span>Podcasts</span>
+        </div>
+      </div>
+      <div class="library">
+        <div class="lib-header">
+          <div class="lib-title"><i class="fas fa-bookmark"></i><span>Your Library</span></div>
+          <div class="lib-add" onclick="showPlaylistModal()"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="lib-list" id="libList"></div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="content-header">
+        <div class="header-nav">
+          <div class="nav-btn"><i class="fas fa-chevron-left"></i></div>
+          <div class="nav-btn"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search songs, artists, playlists...">
+        </div>
+        <div class="header-right">
+          <button class="badge">Premium</button>
+          <div class="user-pill" onclick="toggleUserMenu()">U</div>
+        </div>
+      </div>
+
+      <!-- Content Scroll -->
+      <div class="content-scroll" id="contentScroll">
+        <div class="content-pad" id="mainContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Bar -->
+  <div class="player-bar">
+    <div class="now-playing">
+      <img class="np-img" id="npImg" src="" alt="" style="display:none;">
+      <div class="np-info">
+        <div class="np-title" id="npTitle">No track playing</div>
+        <div class="np-artist" id="npArtist">Select a song to start</div>
+      </div>
+      <i class="fas fa-heart np-heart" id="npHeart"></i>
+    </div>
+
+    <div class="player-controls">
+      <div class="control-buttons">
+        <button class="control-btn"><i class="fas fa-shuffle"></i></button>
+        <button class="control-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+        <button class="play-btn" id="playBtn"><i class="fas fa-play"></i></button>
+        <button class="control-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+        <button class="control-btn"><i class="fas fa-redo"></i></button>
+      </div>
+      <div class="progress-wrap">
+        <span class="time" id="curTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+        </div>
+        <span class="time" id="totTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <span class="badge-note">30s preview</span>
+      <div class="vol-wrap">
+        <i class="fas fa-volume-high vol-icon" id="volIcon"></i>
+        <div class="vol-bar">
+          <div class="vol-fill" id="volFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="audio"></audio>
+<script src="script.js"></script>
+</body>
+</html>
